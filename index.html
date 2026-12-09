@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vania Lima - Creative & Tech Portfolio">
+
+    <title>Vania Lima | Creative & Tech</title>
+
+    <link rel="stylesheet" href="./styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+
+    <header class="navbar">
+
+        <a href="#inicio" class="logo">VL<span>.</span></a>
+
+        <nav>
+
+            <a href="#inicio"
+               class="active"
+               data-es="Inicio"
+               data-en="Home">
+                Inicio
+            </a>
+
+            <a href="#proyectos"
+               data-es="Proyectos"
+               data-en="Projects">
+                Proyectos
+            </a>
+
+            <a href="#sobre-mi"
+               data-es="Sobre mí"
+               data-en="About">
+                Sobre mí
+            </a>
+
+            <a href="#contacto"
+               data-es="Contacto"
+               data-en="Contact">
+                Contacto
+            </a>
+
+        </nav>
+
+        <button id="language-btn" class="language-btn">
+            EN
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- PÁGINA DE INICIO -->
+
+        <section id="inicio" class="hero page">
+
+            <div class="glow glow-one"></div>
+            <div class="glow glow-two"></div>
+            <div class="decorative-circle"></div>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    INDEPENDENT CREATIVE / PORTFOLIO 2026
+                </p>
+
+                <h1>VANIA<br><span>LIMA.</span></h1>
+
+                <h2 data-es="Creatividad, innovación y tecnología."
+                    data-en="Creativity, innovation and technology.">
+
+                    Creatividad, innovación y tecnología.
+
+                </h2>
+
+                <div class="professional-roles">
+
+                    <span>AI-Assisted Video Editor</span>
+                    <span>Digital Marketer</span>
+                    <span>Software Developer</span>
+
+                </div>
+
+                <p class="hero-description"
+                   data-es="Egresada de Ingeniería en Desarrollo de Software. Combino creatividad, inteligencia artificial y tecnología para transformar ideas en experiencias audiovisuales y soluciones digitales."
+                   data-en="Software Development Engineering graduate. I combine creativity, artificial intelligence and technology to transform ideas into audiovisual experiences and digital solutions.">
+
+                    Egresada de Ingeniería en Desarrollo de Software.
+                    Combino creatividad, inteligencia artificial y tecnología
+                    para transformar ideas en experiencias audiovisuales
+                    y soluciones digitales.
+
+                </p>
+
+                <!-- BOTONES PRINCIPALES -->
+
+                <div class="hero-buttons">
+
+                    <!-- CV CORREGIDO -->
+
+                    <a href="./documents/CV_Vania_Lima.pdf"
+                       class="btn secondary cv-link"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-es="Ver mi CV ↗"
+                       data-en="View my CV ↗">
+
+                        Ver mi CV ↗
+
+                    </a>
+
+                    <a href="#proyectos"
+                       class="btn primary"
+                       data-es="Explora mi trabajo ↗"
+                       data-en="Explore my work ↗">
+
+                        Explora mi trabajo ↗
+
+                    </a>
+
+                    <a href="#contacto"
+                       class="btn secondary"
+                       data-es="Contáctame"
+                       data-en="Contact me">
+
+                        Contáctame
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-bottom">
+
+                <span>BASED IN MÉXICO</span>
+                <span>CREATIVITY × TECHNOLOGY</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- PÁGINA DE PROYECTOS -->
+
+        <section id="proyectos" class="section page" hidden>
+
+            <p class="eyebrow">
+                01 / SELECTED WORK
+            </p>
+
+            <h2 class="section-title"
+                data-es="Mis proyectos."
+                data-en="My projects.">
+
+                Mis proyectos.
+
+            </h2>
+
+            <p class="section-description"
+               data-es="Una selección de mis trabajos en edición audiovisual, inteligencia artificial, marketing digital y desarrollo de software."
+               data-en="A selection of my work in video editing, artificial intelligence, digital marketing and software development.">
+
+                Una selección de mis trabajos en edición audiovisual,
+                inteligencia artificial, marketing digital
+                y desarrollo de software.
+
+            </p>
+
+            <!-- FILTROS -->
+
+            <div class="filters">
+
+                <button class="filter active"
+                        data-filter="all"
+                        data-es="Todos"
+                        data-en="All">
+
+                    Todos
+
+                </button>
+
+                <button class="filter"
+                        data-filter="video"
+                        data-es="Edición de video"
+                        data-en="Video editing">
+
+                    Edición de video
+
+                </button>
+
+                <button class="filter"
+                        data-filter="marketing">
+
+                    Marketing
+
+                </button>
+
+                <button class="filter"
+                        data-filter="comunicacion"
+                        data-es="Comunicación"
+                        data-en="Communication">
+
+                    Comunicación
+
+                </button>
+
+                <button class="filter"
+                        data-filter="entrevista"
+                        data-es="Entrevistas"
+                        data-en="Interviews">
+
+                    Entrevistas
+
+                </button>
+
+                <button class="filter"
+                        data-filter="software">
+
+                    Software
+
+                </button>
+
+            </div>
+
+            <!-- GALERÍA DINÁMICA -->
+
+            <div id="projects-grid" class="projects-grid"></div>
+
+        </section>
+
+
+        <!-- PÁGINA SOBRE MÍ -->
+
+        <section id="sobre-mi" class="section page" hidden>
+
+            <p class="eyebrow">
+                02 / ABOUT ME
+            </p>
+
+            <div class="about-grid">
+
+                <div class="about-information">
+
+                    <h2 class="section-title"
+                        data-es="Más allá de la creatividad."
+                        data-en="Beyond creativity.">
+
+                        Más allá de la creatividad.
+
+                    </h2>
+
+                    <p data-es="Soy Vania Lima, egresada de Ingeniería en Desarrollo de Software del CETI Colomos, enfocada en la edición audiovisual, el marketing digital y la creación de soluciones tecnológicas."
+                       data-en="I am Vania Lima, a Software Development Engineering graduate from CETI Colomos, focused on video editing, digital marketing and technological solutions.">
+
+                        Soy Vania Lima, egresada de Ingeniería en
+                        Desarrollo de Software del CETI Colomos,
+                        enfocada en la edición audiovisual,
+                        el marketing digital y la creación
+                        de soluciones tecnológicas.
+
+                    </p>
+
+                    <p data-es="Desarrollo contenido audiovisual mediante herramientas de inteligencia artificial, integrando narrativa visual, automatización, efectos y estrategias de comunicación digital."
+                       data-en="I develop audiovisual content using artificial intelligence tools, integrating visual storytelling, automation, effects and digital communication strategies.">
+
+                        Desarrollo contenido audiovisual mediante
+                        herramientas de inteligencia artificial,
+                        integrando narrativa visual, automatización,
+                        efectos y estrategias de comunicación digital.
+
+                    </p>
+
+                    <p data-es="Mi objetivo es combinar la creatividad con la tecnología para desarrollar proyectos que comuniquen, conecten y generen valor."
+                       data-en="My goal is to combine creativity and technology to develop projects that communicate, connect and create value.">
+
+                        Mi objetivo es combinar la creatividad
+                        con la tecnología para desarrollar proyectos
+                        que comuniquen, conecten y generen valor.
+
+                    </p>
+
+                    <!-- FORMACIÓN ACADÉMICA -->
+
+                    <div class="education">
+
+                        <span class="eyebrow">
+                            EDUCATION
+                        </span>
+
+                        <h3 data-es="Ingeniería en Desarrollo de Software"
+                            data-en="Software Development Engineering">
+
+                            Ingeniería en Desarrollo de Software
+
+                        </h3>
+
+                        <p>
+                            CETI Colomos | 2022 — 2026
+                        </p>
+
+                        <!-- SEGUNDO BOTÓN DEL CV CORREGIDO -->
+
+                        <a href="./documents/CV_Vania_Lima.pdf"
+                           class="btn secondary cv-link"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           data-es="Ver mi CV ↗"
+                           data-en="View my CV ↗">
+
+                            Ver mi CV ↗
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- HABILIDADES PROFESIONALES -->
+
+                <div class="skills">
+
+                    <div class="skill-card">
+
+                        <span>01 / CREATIVE</span>
+
+                        <h3>AI-Assisted Video Editing</h3>
+
+                        <p>
+                            Claude AI · CapCut · FFmpeg · Runway
+                        </p>
+
+                    </div>
+
+                    <div class="skill-card">
+
+                        <span>02 / MARKETING</span>
+
+                        <h3>Digital Marketing</h3>
+
+                        <p>
+                            Canva · Branding · Social Media · Advertising
+                        </p>
+
+                    </div>
+
+                    <div class="skill-card">
+
+                        <span>03 / TECHNOLOGY</span>
+
+                        <h3>Software Development</h3>
+
+                        <p>
+                            React · JavaScript · TypeScript · Python · SQL
+                        </p>
+
+                    </div>
+
+                    <div class="skill-card">
+
+                        <span>04 / INNOVATION</span>
+
+                        <h3>Artificial Intelligence</h3>
+
+                        <p>
+                            Claude AI · ChatGPT · Gemini · Prompt Engineering
+                        </p>
+
+                    </div>
+
+                    <div class="skill-card">
+
+                        <span>05 / DESIGN</span>
+
+                        <h3>UI / UX Design</h3>
+
+                        <p>
+                            Figma · Responsive Design · Web Interfaces
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PÁGINA DE CONTACTO -->
+
+        <section id="contacto"
+                 class="section contact-section page"
+                 hidden>
+
+            <div class="contact-content">
+
+                <p class="eyebrow">
+                    03 / GET IN TOUCH
+                </p>
+
+                <h2 data-es="Creemos algo increíble."
+                    data-en="Let's create something amazing.">
+
+                    Creemos algo increíble.
+
+                </h2>
+
+                <p data-es="¿Tienes un proyecto en mente? Estoy abierta a nuevas oportunidades, colaboraciones y experiencias profesionales."
+                   data-en="Have a project in mind? I am open to new opportunities, collaborations and professional experiences.">
+
+                    ¿Tienes un proyecto en mente?
+                    Estoy abierta a nuevas oportunidades,
+                    colaboraciones y experiencias profesionales.
+
+                </p>
+
+                <a class="btn primary"
+                   href="mailto:alejandra1.lima@gmail.com"
+                   data-es="Envíame un correo ↗"
+                   data-en="Send me an email ↗">
+
+                    Envíame un correo ↗
+
+                </a>
+
+                <!-- REDES PROFESIONALES -->
+
+                <div class="contact-grid">
+
+                    <a class="contact-card"
+                       href="mailto:alejandra1.lima@gmail.com">
+
+                        <span>01 / EMAIL</span>
+
+                        <h3>Email ↗</h3>
+
+                        <p>alejandra1.lima@gmail.com</p>
+
+                    </a>
+
+                    <a class="contact-card"
+                       href="https://github.com/Vania-creator"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <span>02 / DEVELOPMENT</span>
+
+                        <h3>GitHub ↗</h3>
+
+                        <p>Vania-creator</p>
+
+                    </a>
+
+                    <a class="contact-card"
+                       href="https://www.linkedin.com/in/alejandra-lima-56115033b"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <span>03 / PROFESSIONAL</span>
+
+                        <h3>LinkedIn ↗</h3>
+
+                        <p>Vania Lima</p>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <a href="#inicio" class="logo">
+            VL<span>.</span>
+        </a>
+
+        <p>
+            © 2026 Vania Lima — Creative & Tech
+        </p>
+
+        <a href="#inicio" class="back-home">
+            ↑
+        </a>
+
+    </footer>
+
+</body>
+
+</html>

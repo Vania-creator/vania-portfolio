@@ -1,0 +1,1875 @@
+/* ==========================================
+   VANIA LIMA — CREATIVE & TECH
+   CINEMATIC PURPLE PORTFOLIO
+========================================== */
+
+:root {
+    --background: #0d0816;
+    --surface: #171021;
+    --surface-light: #211332;
+    --purple: #7c3aed;
+    --violet: #a855f7;
+    --lavender: #d8b4fe;
+    --white: #f5f3ff;
+    --muted: #b5a7c5;
+    --border: rgba(216, 180, 254, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--purple);
+    color: white;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--lavender);
+    outline-offset: 5px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* ==========================================
+   NAVEGACIÓN ENTRE PÁGINAS
+========================================== */
+
+main {
+    min-height: calc(100vh - 90px);
+}
+
+.page[hidden] {
+    display: none !important;
+}
+
+.page:not([hidden]) {
+    animation: pageTransition 0.55s ease both;
+}
+
+@keyframes pageTransition {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==========================================
+   MENÚ DE NAVEGACIÓN
+========================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 7%;
+
+    background: rgba(13, 8, 22, 0.85);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--violet);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    position: relative;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 8px 0;
+    transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--lavender);
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--violet);
+
+    transition: width 0.3s ease;
+}
+
+nav a.active::after,
+nav a:hover::after {
+    width: 100%;
+}
+
+.language-btn {
+    background: transparent;
+    color: var(--lavender);
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    padding: 10px 18px;
+
+    font-size: 12px;
+
+    transition: 0.3s;
+}
+
+.language-btn:hover {
+    background: var(--purple);
+    color: white;
+}
+
+
+/* ==========================================
+   PÁGINA DE INICIO
+========================================== */
+
+.hero {
+    position: relative;
+
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 140px 10% 100px;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 950px;
+}
+
+
+/* EFECTOS DE ILUMINACIÓN */
+
+.glow {
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(120px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.glow-one {
+    width: 600px;
+    height: 600px;
+
+    background: #7c3aed;
+
+    opacity: 0.3;
+
+    top: 0;
+    right: -8%;
+
+    animation: floating 8s ease-in-out infinite;
+}
+
+.glow-two {
+    width: 350px;
+    height: 350px;
+
+    background: #a855f7;
+
+    opacity: 0.15;
+
+    bottom: -10%;
+    left: 10%;
+}
+
+.decorative-circle {
+    position: absolute;
+
+    width: 550px;
+    height: 550px;
+
+    right: -100px;
+    top: 15%;
+
+    border: 1px solid rgba(216, 180, 254, 0.12);
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* TEXTOS PRINCIPALES */
+
+.eyebrow {
+    color: var(--lavender);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(85px, 14vw, 200px);
+
+    line-height: 0.83;
+
+    letter-spacing: -0.075em;
+
+    font-weight: 700;
+
+    margin: 30px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        110deg,
+        #f5f3ff,
+        #d8b4fe,
+        #a855f7,
+        #7c3aed
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: clamp(22px, 3vw, 35px);
+
+    line-height: 1.3;
+
+    font-weight: 500;
+}
+
+
+/* ROLES PROFESIONALES */
+
+.professional-roles {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.professional-roles span {
+    padding: 9px 15px;
+
+    font-size: 11px;
+
+    color: var(--lavender);
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    background: rgba(124, 58, 237, 0.08);
+}
+
+.hero-description {
+    max-width: 650px;
+
+    color: var(--muted);
+
+    line-height: 1.9;
+
+    margin-top: 25px;
+
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   BOTONES GENERALES
+========================================== */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 16px 27px;
+
+    border-radius: 40px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.primary {
+    background: linear-gradient(
+        120deg,
+        var(--purple),
+        #9333ea
+    );
+
+    color: white;
+
+    border: 1px solid transparent;
+
+    box-shadow: 0 8px 35px rgba(124, 58, 237, 0.25);
+}
+
+.primary:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 40px rgba(168, 85, 247, 0.45);
+}
+
+.secondary {
+    border: 1px solid var(--border);
+
+    color: var(--white);
+
+    background: transparent;
+}
+
+.secondary:hover {
+    background: var(--surface-light);
+
+    border-color: var(--violet);
+
+    transform: translateY(-3px);
+}
+
+
+/* BOTÓN DE CURRÍCULUM */
+
+.cv-link {
+    border-color: rgba(168, 85, 247, 0.5);
+
+    background: rgba(124, 58, 237, 0.08);
+
+    color: var(--lavender);
+}
+
+.cv-link:hover {
+    background: var(--purple);
+
+    color: white;
+
+    border-color: var(--purple);
+
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+}
+
+.education .cv-link {
+    margin-top: 22px;
+}
+
+
+/* PARTE INFERIOR DEL INICIO */
+
+.hero-bottom {
+    position: absolute;
+
+    bottom: 30px;
+    left: 10%;
+    right: 10%;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   SECCIONES GENERALES
+========================================== */
+
+.section {
+    max-width: 1600px;
+
+    min-height: calc(100svh - 90px);
+
+    margin: auto;
+
+    padding: 150px 10% 80px;
+}
+
+.section-title {
+    font-size: clamp(38px, 6vw, 85px);
+
+    line-height: 1.1;
+
+    letter-spacing: -3px;
+
+    margin-bottom: 22px;
+}
+
+.section-description {
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    max-width: 700px;
+
+    margin-bottom: 35px;
+}
+
+
+/* ==========================================
+   FILTROS DE PROYECTOS
+========================================== */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 35px 0;
+}
+
+.filter {
+    border: 1px solid var(--border);
+
+    background: transparent;
+
+    color: var(--muted);
+
+    padding: 11px 22px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.filter:hover,
+.filter.active {
+    background: var(--purple);
+
+    color: white;
+
+    border-color: var(--purple);
+}
+
+
+/* ==========================================
+   GALERÍA GENERAL DE PROYECTOS
+========================================== */
+
+.projects-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+.project-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    transition: 0.35s ease;
+
+    animation: pageTransition 0.5s ease both;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--violet);
+
+    box-shadow: 0 15px 40px rgba(124, 58, 237, 0.15);
+}
+
+
+/* ==========================================
+   REPRODUCTORES DE VIDEO
+========================================== */
+
+.project-media {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at center,
+        #321650,
+        #171021 75%
+    );
+}
+
+.project-media.vertical {
+    aspect-ratio: 9 / 16;
+
+    max-height: 500px;
+}
+
+.project-media video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: #08050d;
+}
+
+.video-frame.missing video {
+    visibility: hidden;
+}
+
+.video-placeholder {
+    display: none;
+
+    position: absolute;
+
+    inset: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    text-align: center;
+
+    padding: 20px;
+}
+
+.video-frame.missing .video-placeholder {
+    display: flex;
+}
+
+.video-placeholder p {
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    color: var(--lavender);
+}
+
+.video-placeholder small {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.play-symbol {
+    display: grid;
+
+    place-items: center;
+
+    width: 65px;
+    height: 65px;
+
+    border: 1px solid var(--lavender);
+
+    border-radius: 50%;
+
+    color: var(--lavender);
+
+    font-size: 30px;
+}
+
+
+/* ==========================================
+   PROYECTOS DE SOFTWARE
+========================================== */
+
+.software-card {
+    grid-column: 1 / -1;
+}
+
+.software-cover {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        #40206b,
+        #171021 80%
+    );
+}
+
+.software-cover span {
+    font-size: 65px;
+
+    font-family: monospace;
+
+    color: var(--lavender);
+}
+
+.software-cover small {
+    color: var(--muted);
+
+    letter-spacing: 3px;
+
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   GALERÍA ACADEMIA MONCAYO
+========================================== */
+
+.software-gallery {
+    position: relative;
+
+    width: 100%;
+
+    background: #100b19;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.gallery-main {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #100b19;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    cursor: zoom-in;
+
+    transition: opacity 0.3s ease;
+}
+
+.gallery-image-button {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: zoom-in;
+}
+
+.gallery-image-button img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* FLECHAS DE NAVEGACIÓN */
+
+.gallery-arrow {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 5;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid rgba(216, 180, 254, 0.35);
+
+    border-radius: 50%;
+
+    background: rgba(13, 8, 22, 0.85);
+
+    color: white;
+
+    font-size: 25px;
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    transition: 0.3s;
+}
+
+.gallery-arrow:hover {
+    background: var(--purple);
+
+    border-color: var(--violet);
+
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+.gallery-prev {
+    left: 18px;
+}
+
+.gallery-next {
+    right: 18px;
+}
+
+
+/* BOTÓN PARA AMPLIAR IMAGEN */
+
+.gallery-expand {
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    z-index: 5;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: rgba(13, 8, 22, 0.85);
+
+    color: white;
+
+    font-size: 20px;
+
+    transition: 0.3s;
+}
+
+.gallery-expand:hover {
+    background: var(--purple);
+}
+
+
+/* INFORMACIÓN DE CADA CAPTURA */
+
+.gallery-caption {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 16px 22px;
+
+    color: var(--lavender);
+
+    font-size: 12px;
+
+    border-top: 1px solid var(--border);
+}
+
+.gallery-counter {
+    color: var(--muted);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+}
+
+
+/* INDICADORES DE IMÁGENES */
+
+.gallery-dots {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 5px 20px 20px;
+}
+
+.gallery-dot {
+    width: 10px;
+    height: 10px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(216, 180, 254, 0.2);
+
+    transition: 0.3s ease;
+}
+
+.gallery-dot:hover {
+    background: var(--lavender);
+}
+
+.gallery-dot.active {
+    width: 25px;
+
+    border-radius: 20px;
+
+    background: var(--violet);
+
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+
+/* MINIATURAS DE LAS CAPTURAS */
+
+.gallery-thumbnails {
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 10px;
+
+    padding: 0 20px 20px;
+}
+
+.gallery-thumbnail {
+    position: relative;
+
+    aspect-ratio: 16 / 10;
+
+    padding: 0;
+
+    border: 2px solid transparent;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    background: var(--surface-light);
+
+    opacity: 0.5;
+
+    transition: 0.3s;
+}
+
+.gallery-thumbnail img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.gallery-thumbnail:hover {
+    opacity: 1;
+
+    border-color: var(--lavender);
+}
+
+.gallery-thumbnail.active {
+    opacity: 1;
+
+    border-color: var(--violet);
+}
+
+
+/* ==========================================
+   VISOR DE IMÁGENES AMPLIADAS
+========================================== */
+
+.image-modal {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 35px;
+
+    border: none;
+
+    z-index: 1000;
+
+    background: rgba(5, 3, 10, 0.96);
+
+    color: var(--white);
+
+    backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    align-items: center;
+    justify-content: center;
+}
+
+.image-modal:not(dialog),
+.image-modal[open] {
+    display: flex;
+}
+
+.image-modal[hidden],
+.image-modal:not([open]):is(dialog) {
+    display: none !important;
+}
+
+.image-modal::backdrop {
+    background: rgba(5, 3, 10, 0.96);
+}
+
+.modal-content {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    max-width: 1500px;
+
+    gap: 20px;
+}
+
+.modal-image {
+    display: block;
+
+    width: auto;
+
+    max-width: 95%;
+
+    max-height: 80vh;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    border: 1px solid var(--border);
+
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+    position: absolute;
+
+    top: 20px;
+    right: 25px;
+
+    z-index: 10;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    background: var(--surface-light);
+
+    color: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    font-size: 28px;
+
+    transition: 0.3s;
+}
+
+.modal-close:hover {
+    background: var(--purple);
+
+    transform: rotate(90deg);
+}
+
+.modal-caption {
+    color: var(--lavender);
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+.modal-open {
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   INFORMACIÓN DE LOS PROYECTOS
+========================================== */
+
+.project-info {
+    padding: 25px;
+}
+
+.project-category {
+    color: var(--lavender);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+.project-info h3 {
+    font-size: 25px;
+
+    margin: 12px 0;
+}
+
+.project-info p {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* INFORMACIÓN ADICIONAL DE SOFTWARE */
+
+.software-card .project-info {
+    padding: 35px;
+}
+
+.software-card .project-info h3 {
+    font-size: clamp(25px, 4vw, 40px);
+}
+
+.project-role {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    border-left: 3px solid var(--violet);
+
+    border-radius: 0 12px 12px 0;
+
+    background: rgba(124, 58, 237, 0.08);
+}
+
+.project-role h4 {
+    color: var(--lavender);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+}
+
+.project-role p {
+    color: var(--white);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+/* ETIQUETAS DE TECNOLOGÍAS */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+.tag {
+    font-size: 10px;
+
+    color: var(--lavender);
+
+    background: var(--surface-light);
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+}
+
+
+/* BOTONES DE GITHUB Y PLATAFORMA */
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+.project-links .btn {
+    font-size: 12px;
+
+    padding: 13px 23px;
+}
+
+.project-link {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 13px 23px;
+
+    border-radius: 30px;
+
+    border: 1px solid var(--border);
+
+    color: var(--lavender);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.project-link:hover {
+    border-color: var(--violet);
+
+    background: var(--surface-light);
+
+    transform: translateY(-3px);
+}
+
+.project-link.primary {
+    background: linear-gradient(
+        120deg,
+        var(--purple),
+        #9333ea
+    );
+
+    color: white;
+}
+
+
+/* ESTADO VACÍO */
+
+.empty-state {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    color: var(--muted);
+
+    border: 1px dashed var(--border);
+
+    border-radius: 20px;
+}
+
+
+/* ==========================================
+   PÁGINA SOBRE MÍ
+========================================== */
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 65px;
+
+    align-items: start;
+}
+
+.about-information > p {
+    color: var(--muted);
+
+    line-height: 1.9;
+
+    margin-bottom: 22px;
+
+    font-size: 15px;
+}
+
+
+/* FORMACIÓN ACADÉMICA */
+
+.education {
+    border-left: 3px solid var(--violet);
+
+    padding: 15px 25px;
+
+    margin-top: 35px;
+}
+
+.education h3 {
+    font-size: 20px;
+
+    margin: 12px 0;
+}
+
+.education p {
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* HABILIDADES PROFESIONALES */
+
+.skills {
+    display: grid;
+
+    gap: 15px;
+}
+
+.skill-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    padding: 25px;
+
+    border-radius: 16px;
+
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    border-color: var(--violet);
+
+    transform: translateX(5px);
+
+    background: var(--surface-light);
+}
+
+.skill-card span {
+    font-size: 10px;
+
+    color: var(--lavender);
+
+    letter-spacing: 2px;
+}
+
+.skill-card h3 {
+    font-size: 23px;
+
+    margin: 10px 0;
+}
+
+.skill-card p {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   PÁGINA DE CONTACTO
+========================================== */
+
+.contact-section {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(124, 58, 237, 0.18),
+        transparent 70%
+    );
+}
+
+.contact-content {
+    width: 100%;
+}
+
+.contact-content h2 {
+    font-size: clamp(40px, 7vw, 100px);
+
+    line-height: 1.05;
+
+    letter-spacing: -3px;
+
+    background: linear-gradient(
+        120deg,
+        var(--white),
+        var(--lavender),
+        var(--violet)
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.contact-content > p:not(.eyebrow) {
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    max-width: 600px;
+
+    margin: 30px auto;
+}
+
+
+/* TARJETAS DE CONTACTO */
+
+.contact-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-top: 55px;
+}
+
+.contact-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 25px 15px;
+
+    text-align: left;
+
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--violet);
+
+    background: var(--surface-light);
+}
+
+.contact-card span {
+    font-size: 9px;
+
+    color: var(--lavender);
+
+    letter-spacing: 2px;
+}
+
+.contact-card h3 {
+    font-size: 25px;
+
+    margin: 12px 0;
+}
+
+.contact-card p {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   PIE DE PÁGINA
+========================================== */
+
+footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 25px 10%;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+}
+
+footer p {
+    font-size: 11px;
+}
+
+.back-home {
+    color: var(--lavender);
+
+    font-size: 22px;
+
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    color: white;
+
+    transform: translateY(-4px);
+}
+
+
+/* ==========================================
+   BARRA DE DESPLAZAMIENTO
+========================================== */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #402060;
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--purple);
+}
+
+
+/* ==========================================
+   ANIMACIONES
+========================================== */
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-50px, 35px);
+    }
+
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==========================================
+   DISEÑO RESPONSIVE — TABLETS
+========================================== */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    .section {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+
+    .gallery-thumbnails {
+        gap: 7px;
+    }
+
+}
+
+
+/* ==========================================
+   DISEÑO RESPONSIVE — CELULARES
+========================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 5%;
+
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+
+        width: 100%;
+
+        justify-content: space-between;
+
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 165px 7% 100px;
+    }
+
+    .hero h1 {
+        font-size: clamp(70px, 19vw, 140px);
+    }
+
+    .hero-bottom {
+        left: 7%;
+        right: 7%;
+
+        font-size: 8px;
+
+        letter-spacing: 1px;
+    }
+
+    .section {
+        padding: 160px 7% 70px;
+    }
+
+    .projects-grid,
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+
+    .glow-one {
+        width: 300px;
+        height: 300px;
+    }
+
+    .decorative-circle {
+        width: 300px;
+        height: 300px;
+    }
+
+    .project-info,
+    .software-card .project-info {
+        padding: 20px;
+    }
+
+    .section-title,
+    .contact-content h2 {
+        letter-spacing: -1px;
+    }
+
+    .filter {
+        font-size: 11px;
+
+        padding: 10px 15px;
+    }
+
+    .professional-roles span {
+        font-size: 10px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 14px 20px;
+
+        font-size: 12px;
+    }
+
+    .gallery-arrow {
+        width: 35px;
+        height: 35px;
+
+        font-size: 20px;
+    }
+
+    .gallery-prev {
+        left: 8px;
+    }
+
+    .gallery-next {
+        right: 8px;
+    }
+
+    .gallery-expand {
+        width: 30px;
+        height: 30px;
+
+        top: 8px;
+        right: 8px;
+
+        font-size: 16px;
+    }
+
+    .gallery-caption {
+        padding: 12px 15px;
+
+        font-size: 11px;
+    }
+
+    .gallery-thumbnails {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        padding: 0 15px 15px;
+    }
+
+    .project-links {
+        gap: 10px;
+    }
+
+    .project-links .btn,
+    .project-link {
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .image-modal {
+        padding: 12px;
+    }
+
+    .modal-image {
+        max-width: 100%;
+
+        max-height: 75vh;
+    }
+
+    .modal-close {
+        top: 15px;
+        right: 15px;
+
+        width: 38px;
+        height: 38px;
+    }
+
+    .modal-caption {
+        font-size: 12px;
+    }
+
+    footer {
+        padding: 25px 7%;
+    }
+
+    footer p {
+        font-size: 9px;
+
+        text-align: center;
+    }
+
+}
+
+
+/* ==========================================
+   CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 65px;
+    }
+
+    .hero h2 {
+        font-size: 22px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+
+        letter-spacing: 2px;
+    }
+
+    .gallery-caption {
+        font-size: 10px;
+    }
+
+    .contact-card h3 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+
+        transition: none !important;
+    }
+
+}
+
+
+/* ==========================================
+   FIN DEL CÓDIGO
+   VANIA LIMA — CREATIVE & TECH
+========================================== */
